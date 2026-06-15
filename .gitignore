@@ -1,0 +1,21 @@
+# Python / backend
+__pycache__/
+*.pyc
+backend/.venv/
+backend/.env
+*.db
+*.sqlite3
+
+# Flutter / mobile
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/ios/Pods/
+mobile/.idea/
+
+# Misc
+.DS_Store
+*.log

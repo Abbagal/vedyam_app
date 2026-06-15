@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sastra
+      POSTGRES_PASSWORD: sastra
+      POSTGRES_DB: sastra
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sastra"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://sastra:sastra@db:5432/sastra
+      SECRET_KEY: local-dev-secret-change-in-prod
+      CORS_ORIGINS: "*"
+      PORT: "8077"
+    ports:
+      - "8077:8077"
+
+volumes:
+  pgdata:
